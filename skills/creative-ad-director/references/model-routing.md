@@ -1,34 +1,40 @@
-# Model routing and screenplay-derived timing
+# Seedance 2.5 generation and continuation routing
 
-Use actual tool schemas before dispatch. These routes are requested workflow policies, not independently verified provider specifications. The observed r2v audio errors and their guard are documented separately in `r2v-audio.md`.
+## Fixed video configuration
 
-## Film length is not request length
+Every new video, native extension, reroll and repair MUST use **Seedance 2.5 at native 720p**. Default aspect ratio is **16:9** (normally 1280×720). An explicit user aspect-ratio choice may override the ratio only. No legacy 2.0 route, automatic model fallback, native 1080p generation followed by resizing, or quality upgrade is permitted under this configuration. If the exact model/resolution/mode is unavailable, save the affected checkpoint and report the capability blocker.
 
-Derive the film's proposed duration from the approved script and measured final dialogue/action/reaction rhythm. Honor explicit user duration. 15/30/45/60 seconds are convenient user presets, not mandatory totals; do not round a 38-second story into a 45-second film merely to fit a preset.
+Read the actual native schema; resolve the exposed model identifier, resolution enum, aspect-ratio control, operation, duration and input ports. Set real controls as well as prompt text. Read the saved node back before execution, then inspect returned media metadata. An extension UI may display “adaptive”: accept it only when supported inheritance from the actual source is established and that source has the approved ratio; verify the returned ratio. Do not guess an enum named “16:9” if the tool uses a different schema.
 
-Partition the approved table by scene identity first, then by supported production units within each scene. A camera angle, insert or reaction cut within the same continuous location/time is an editorial shot, not a new scene. A location/time reset is a new scene even if the cast is unchanged. Preserve approved scene IDs; do not invent scene breaks to avoid continuation. A unit may contain multiple editorial shots with a continuous local timeline. Use integer unit duration if required by the actual provider; preserve exact speech and feasible action. Use the whole-scene dialogue as continuity context while binding only the current unit's required assets.
+Still-image and character-sheet settings are independent; the mandatory 720p rule concerns video generation. Default final export is also 720p in the approved ratio, without claiming upscaled media was generated at higher resolution.
 
-| Version / situation | Route |
+## Choose a narrative segment and a handoff
+
+Use the room-derived process in [room-generation-flow.md](room-generation-flow.md). A production unit is an executable narrative segment, not necessarily a whole scene or a single camera cut. Preserve scene IDs and shot coverage while selecting boundaries at completed actions, reactions or planned visual transitions.
+
+| Situation | Route |
 |---|---|
-| Seedance 2.5 default, a complete scene of ≤30s fitting supported output duration | One direct base generation for the scene, including internal shot changes with continuous local timestamps |
-| Seedance 2.5, a continuous scene >30s | Generate the base (up to 30s), then sequentially extend each real immediately preceding video; include “续写这个@视频” and only the next approved table span; obey the extension operation's own duration/input contract |
-| Seedance 2.5, new scene | New base unit using this scene's references; no previous-scene continuation video; assemble scene outputs later |
-| Seedance 2.0 explicit legacy mode | Units at most 15 seconds with planned handoffs and actual supported continuation/conditioning |
+| First segment or independent scene with no visual bridge | Base generation with its current references |
+| Following action in the same continuous scene | Native extension from the immediately preceding ready output |
+| Approved continuous transformation/occlusion into another setting | Native extension across the visual bridge; retain both scene IDs and a shared chain ID |
+| Unrelated location/time reset or an intended hard cut | Independent base; no prior-scene source video |
 
-The 30-second threshold applies to each scene, not to total film duration: two independent 20-second scenes use two base requests, never a 30s+10s extension chain. Exactly 30 seconds stays on the direct route. Do not split a supported ≤30s scene into independent videos merely because its table has multiple editorial shots.
+The reference room used an 8-second first-segment plan and a 9-second second extension. Its visible splice listed approximately 8.06 / 9 / 10 / 12 / 11 seconds. These illustrate beat-based segmentation, not provider duration limits or a mandatory five-part story. **Do not force every scene ≤30s into one request or fill a first segment to 30s.** A short coherent scene may use one request if supported; a longer or transformation-heavy scene may need several approved segments even below 30s. Check the current base and extension contracts separately.
 
-For a continuous 45-second scene, a 30s base plus supported 15s extension may work; for a continuous 60-second scene, use supported extension lengths. These are planning examples, not a mandate to put a boundary mid-sentence. Choose handoffs at complete exchanges/actions before the limit; a 28s base may be preferable to cutting a sentence at 30s. Keep subsequent continuations chained to the immediately preceding successful output, not always the original base. Each continuation must follow the next rows of the approved table without repeating or skipping speech. If a short scene falls below a tool minimum, an audio budget is infeasible, or a route/format cannot be supported, resolve a concrete alternative through native Question before changing the approved production plan. Do not silently create independent same-scene clips. Explicit legacy 2.0 retains its supported ≤15s units; disclose that exception at G5. Unsupported model/extension/voice ports require one concrete native Question choice; never switch silently or call stitched standalone clips a native extension.
+Derive total duration from the approved script and measured speech/actions. Honor explicit runtime constraints; do not round all films to preset lengths. Preserve readable jokes and handoffs without cutting words or adding filler.
 
-## Capability and input checks
+## Sequential execution
 
-Discover model identifier, mode, duration/resolution/ratio support, image/video/audio ports, audio reference semantics, reference count limits, native extension, status inspection and output playback. Default every base request, extension request, board and final export to **16:9, 720p (1280×720)**; character sheets remain 16:9. Persist ratio/resolution per unit and check actual returned metadata. Do not silently fall back to 9:16 or 1080p, or claim native 720p for a resized result. Enable the actual supported audio-generation control for scripted dialogue; do not guess an API field name. Disable music independently where supported and include the no-music instruction in all video prompts. A global audio-off switch is not a substitute for music suppression. Do not infer extension constraints from base-output constraints.
+Generate the base, observe it to a real playable output, and inspect its final approximately 1.5 seconds before writing the next extension's opening. Record actual state and a boundary-analysis revision. For planned later segments, the G5 table may hold a provisional opening; replace it with observed predecessor details before dispatch. Material changes to the approved story require targeted review; boundary adjustments that preserve it do not need a repeated generic approval.
 
-For `dreamina-seedance-2-5` r2v, run the per-entry and combined audio preflight after assembling the actual payload. Long whole-film dialogue or all full auditions must not be attached to each request. Video duration and audio-reference duration are independent constraints.
+Bind the actual immediately preceding output through the native source-video port first, then only relevant current images/audio. Begin the task section with “续写这个@视频”, resolving the mention to that real attachment. A reference film, text label, planned output or stale discarded candidate cannot serve as the predecessor.
 
-## Timelines and extension
+A different scene is eligible for extension only when the approved bridge specifies its carrier, camera continuity and transformation, and the real predecessor ending supports them. Otherwise use a new base or repair the missing boundary. Do not invent a bridge merely to keep a chain alive.
 
-Keep a gap-free global timeline and a separate local `0…N` timeline per request. Source row/line coverage must be complete. Measure actual speech, preserve response causality and pauses, and avoid zero-length rounded intervals.
+Record actual source ID/revision, boundary analysis, covered rows, local added-span timing, global offset, native settings, accepted job ID, and whether the returned result is cumulative or extension-only. Inspect and trim repeated prefixes when assembling; never duplicate the original base.
 
-Before a same-scene extension, inspect the real predecessor ending: character poses/positions/gaze/wardrobe, product state/contact, props/light/camera, last complete line, unfinished actions, and sound/voice identity. Bind the actual immediately preceding ready source-video handle first. Start the continuation instruction with **“续写这个@视频”**, resolving `@视频` to that attached native video asset (or its actual host label, while retaining the required phrase). Record the label-to-handle mapping; text alone is not a video input. State the approved scene/unit IDs, source table rows, added-span timing and preserved ending state. Do not use the reference ad, a placeholder, or a prior scene as the predecessor. Record global offset, requested added duration, and whether the returned result is cumulative or extension-only. Never concatenate the base a second time when the result already contains it.
+## Audio and recovery
 
-A new scene resets the video dependency and uses fresh scene references. Failed continuation preserves the valid base; a changed base ending invalidates its dependent chain only. Completed jobs still need actual picture/sound QC and native G6 review.
+Enable actual supported audio generation for approved dialogue/effects. Preserve exact speaker/voice assignments and no-background-music requirements. Effects-only is a project choice; it does not remove scripted speech from other projects. Run [r2v-audio.md](r2v-audio.md) on every actual attached audio list; video length is separate from audio-reference length.
+
+Inspect node inputs and settings before run; task acceptance is distinct from output readiness. Reconcile uncertain submission before retry. Fix only failed segments and actual dependents, reanalyzing a replacement ending before extending it. Keep prior usable candidates and record which one the current chain uses. All outputs still require technical QC and existing G6/G8 review.

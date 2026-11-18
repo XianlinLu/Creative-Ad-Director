@@ -33,7 +33,7 @@ Product packshots authorize only visible states: no guessed opening mechanics, i
 
 ## Actual reference binding
 
-After the selected table is stable, list first appearance/first audible entrance in global time. Within each modality, preserve that order; resolve simultaneous appearances by the table's entity order. A same-scene continuation has one exception: its required predecessor video is bound first in the actual source-video input, followed by current references. New scenes clear that predecessor relationship.
+After the selected table is stable, list first appearance/first audible entrance in global time. Within each modality, preserve that order; resolve simultaneous appearances by the table's entity order. A same-scene or approved visual-bridge continuation has one exception: its required predecessor video is bound first in the actual source-video input, followed by current references. Unrelated scene resets clear that predecessor relationship; an approved continuous visual bridge retains its inspected predecessor.
 
 | Shot / request revision | Role / purpose | Source asset revision | Prepared handle | Measured audio seconds | Real port / slot | First use | Accepted job / submitted-payload evidence |
 |---|---|---|---|---|---|---|---|

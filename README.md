@@ -2,9 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-Version **2.5.1** generates scene-based video with audible character dialogue, **no background music**, and **16:9 / 720p** defaults. It retains reference pacing, four concepts, native selection, complete screenplay and automatic production between review checkpoints.
+Version **2.6.0** adopts the inspected Lumina room’s segment-by-segment video workflow and five-section prompts. Every video generation, extension and repair uses **Seedance 2.5 at native 720p**, with **16:9 default ratio**. It preserves reference pacing, native reviews, approved dialogue/effects and no background music.
 
-Each supported scene of **≤30 seconds** is generated directly in one request, including its internal shots. Longer scenes use a base plus sequential continuations: attach the immediately preceding actual video and include **“续写这个@视频”**, following the next approved production-table rows. A new scene starts a new base with no prior-scene video. Provider constraints are checked before dispatch; unsupported routes are resolved through native Question, never silently substituted.
+Generate the first narrative segment, inspect its actual final approximately 1.5 seconds, then write and extend the next segment from that observed boundary. Read back node inputs and settings before execution. An approved continuous visual bridge can connect different scenes; unrelated resets start independent bases. Segment lengths follow action and handoff needs, not a mandatory 30-second scene rule.
+
+## Generation prompt structure
+
+The [room workflow](skills/creative-ad-director/references/room-generation-flow.md) and [prompt compiler](skills/creative-ad-director/references/shot-prompt-compiler.md) use **Task → Continuation starting state → Overall style → Timeline and picture → Unified requirements**. Each local interval combines action, camera, reaction, sound, text and outgoing state. The room’s effects-only audio and English text are examples, not global defaults. Inspection verified saved text/controls, not rendered-file metadata or a new end-to-end generation.
 
 ## Reference pacing
 
@@ -37,13 +41,13 @@ The Agent performs the checks from native media metadata using the imported Mark
 
 Use for product launches/performance ads, TikTok/Douyin narrative ads, and social marketing creative. Preserve verified product states: still images do not establish opening, dispensing, paste/cream, exact materials/colors, or efficacy. White models help with geometry only.
 
-Defaults: every generated clip and final film **16:9, 720p (1280×720)**, Seedance **2.5** preference; **2.0** legacy mode is explicit. Duration follows the story. Verify actual model/mode support and per-unit/extension constraints. Seven comic plot modes support the four-concept exploration.
+Required model/resolution: Seedance 2.5 / native 720p, including rerolls and repairs. Ratio defaults to 16:9; an explicit ratio request may change only the ratio. No legacy model or resolution fallback. Missing required capabilities block the affected generation. Character-sheet image settings remain independent.
 
 Full execution requires actual Canvas/Question tools, image/audio/video generation, duration measurement, polling/resume, inspection, Video Editor and export capabilities. A host in Manual mode may require switching to its supported automatic execution mode. The Skill cannot override the host setting, create missing tools, or supply an absent answer callback. Missing capability is a concrete blocker, not a reason to fake native cards or claim completed video.
 
 ## Install
 
-Download [creative-ad-director-v2.5.1.zip](dist/creative-ad-director-v2.5.1.zip) and replace the previous imported Skill. Import `SKILL.md`, `agents/`, and `references/`. The ZIP contains only supported `.md` and `.yaml` files; all Python scripts and tests stay in the repository. Do not upload the repository source folder as the Skill package. The builder validates supported extensions (`.md`, `.txt`, `.json`, `.yaml`, `.yml`), lowercase extensions, and ASCII names of at most 64 characters before writing the ZIP.
+Download [creative-ad-director-v2.6.0.zip](dist/creative-ad-director-v2.6.0.zip) and replace the previous imported Skill. Import `SKILL.md`, `agents/`, and `references/`. The ZIP contains only supported `.md` and `.yaml` files; all Python scripts and tests stay in the repository. Do not upload the repository source folder as the Skill package. The builder validates supported extensions (`.md`, `.txt`, `.json`, `.yaml`, `.yml`), lowercase extensions, and ASCII names of at most 64 characters before writing the ZIP.
 
 ## Instructions for use (under 1,000 characters)
 
@@ -52,7 +56,7 @@ Turn your idea into a video with Creative Ad Director.
 1. Share your idea, product image/URL, references and constraints.
 2. Choose from four distinct concepts through native Question options, then review the complete script. Skip concepts only when explicitly requesting execution of an existing script.
 3. Approve 16:9 character sheets, choose voices and review ~20-second auditions.
-4. Approve the scene-based production table. Scenes up to 30s generate directly; longer scenes continue from each preceding real video using “续写这个@视频”. New scenes start independently.
+4. Approve the segment/chain production table. Generate a base, inspect its ending, compile the successor’s five-section prompt, verify its real bindings, then extend. Keep independent scenes separate.
 5. Review clips and the final edit through native options, then confirm export.
 
 Videos default to 16:9, 720p, with audible scripted dialogue and no background music, including in post-production. Duration follows story rhythm. The agent advances after each approval, checks actual audio limits and preserves product evidence. Real native tools and supported continuation are required.
@@ -64,7 +68,7 @@ python3 /path/to/skill-creator/scripts/quick_validate.py skills/creative-ad-dire
 python3 skills/creative-ad-director/scripts/preflight.py
 python3 -m unittest discover -s tests -v
 python3 skills/creative-ad-director/scripts/build_skill.py \
-  --output dist/creative-ad-director-v2.5.1.zip
+  --output dist/creative-ad-director-v2.6.0.zip
 ```
 
 The regression tests cover both reported duration failures, inclusive limits, combined voice/dialogue inputs, duplicate attachments, missing speakers, invalid/unverified durations, and source approval. Static validation is not an end-to-end Lumina run; native cards, actual conditioning, paid video jobs, resume behavior and exports still require live verification.

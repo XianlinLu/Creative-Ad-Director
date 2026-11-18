@@ -21,6 +21,7 @@ REQUIRED_REFERENCES = {
     "r2v-audio.md",
     "shot-prompt-compiler.md",
     "reference-rhythm.md",
+    "room-generation-flow.md",
 }
 
 

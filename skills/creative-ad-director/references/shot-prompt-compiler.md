@@ -1,53 +1,83 @@
-# Compile the approved table into scene-specific prompts
+# Compile the approved table into executable video prompts
 
-Use bundled examples for workflow structure only. A user-selected reference may also authorize its pacing and visual treatment; [reference-rhythm.md](reference-rhythm.md) defines the owner's current pacing preference and evidence limits. Never automatically import illustrative plots, characters, locations or dialogue. The approved current screenplay and production table are the content authority.
+Read [room-generation-flow.md](room-generation-flow.md) and [model-routing.md](model-routing.md) before dispatch. Use the observed room's five-section writing structure with original project content. Localize section labels to the project language; the canonical Chinese headings below show the structure. Keep supplied dialogue and requested on-screen language exact.
 
-## Reconcile source rows before writing
+## Resolve rows and timing
 
-Read the scene and adjacent rows; retain source row/line IDs, exact speech, shot size, camera motion, character action, setting, props, and duration. If a source item is intentionally absent, mark none; if essential content is missing, resolve it from the approved script or a native Question. Do not invent a new plot while compiling prompts.
+Retain source scene/shot/line IDs, approved actions, camera, identities, props, product states, sound and rhythm-map beats. Segment by narrative handoff and actual native duration support. Several shots can share a unit; a scene may also span several units. A designed continuous transformation can cross scene IDs under a shared chain; an unrelated reset cannot.
 
-Group all editorial shots by approved scene ID first. A supported scene of ≤30s is one generation unit; >30s scenes use a base and chained continuations as defined in `model-routing.md`. Consider merging a sub-4-second editorial shot with adjacent compatible action only when scene/time/place, characters, wardrobe, lighting, and camera intent remain coherent and all source content survives. Never merge across a new scene or erase an independent reveal, reaction hold, or punchline just to meet a tool's minimum duration. Record source-row coverage for every merged unit. An editorial shot can remain short inside a longer supported generation unit.
+Measure exact final speech where present; allocate actions, pauses and reactions before rounding provider request intervals. Each request starts at local 0, has continuous positive intervals and ends at its requested added duration. Keep global offsets and frame-precise editorial ranges separately. Never compress measured words or reaction holds to fit integer timing.
 
-## Timing
+## Required five-section prompt
 
-Read the approved Rhythm Map with source rows. Carry each beat's trigger, reveal, result hold and cut cue into the local action plan. Preserve sub-second editorial targets on a separate edit map even when the provider requires integer requests. Longer generation units supply usable ranges; they do not authorize lengthening every short insert. If internal cuts cannot be controlled reliably, use native Question to approve a specific alternative before departing from scene-based generation; preserve the approved source rows and rhythm. Preserve the opening reveal, repeated demonstrations and calmer finish when that profile is selected.
+### 【任务】 / Task
 
-Measure exact final speech first. Allocate action, transitions, breath, and reaction time. Merge compatible rows before rounding. For a provider expecting integer seconds, use half-up rounding for provisional timings, then reconcile to a feasible sequence: each local request starts at 0, each interval starts at the previous end, no interval has zero/negative duration, and the final end equals the unit duration. Never round into less room than actual dialogue/action requires; increase the containing interval or split naturally while retaining the approved story and hard user duration constraint.
+State base or extension, segment purpose, scene/unit IDs, covered approved rows and requested duration. Extension text starts with **“续写这个@视频”**, mapped to the immediately preceding real video input, then explains that only the next span is added. A base has no pretend predecessor.
 
-Maintain both a continuous global film timeline and local `0…N` request intervals. Multiple generation units are distinct from editorial shot counts. Do not independently round every global timestamp and create gaps. If measured delivery materially changes the screenplay rhythm/length, return the updated artifact to the affected gate before production.
+State **Seedance 2.5, 720p, default 16:9**, plus the actual approved ratio if overridden. These must also be set in native controls. Specify output-language policy and the exact approved on-screen strings or “no generated text”. Assign reference roles clearly (identity/product appearance, voice, transition source, logo design, interface layout); a layout screenshot is not a subject identity reference.
 
-## Prompt order
+### 【接续起点】 / Continuation starting state
 
-For each production unit, write one unambiguous instruction:
+For an extension, describe the inspected final approximately 1.5 seconds: subject/product pose, positions, camera angle/direction/speed, light and palette, occluding shape and coverage, remaining action, last complete speech and verified sound. Distinguish observed facts from proposed transition design.
 
-1. **Continuation only:** begin with the exact instruction **“续写这个@视频”** and identify the actual immediately preceding output bound to the video port. Resolve the mention to that real asset, then request only the next approved table span. The same-scene predecessor must be ready and inspected. No continuation phrase or preceding-scene video for a new scene.
-2. State approved style, location, time/light, character/wardrobe identity, and relevant product state. Resolve every reference mention to the actual attached input.
-3. Give integer unit duration when required and **16:9, 720p (1280×720)** unless the user explicitly chose another format. Set these on actual base/extension request controls as well as in the prompt.
-4. For every local interval, specify shot size/camera, visible character action/expression/eyeline, props, composition, exact speaker-labeled words/VO, listening reactions, and the ending pose/state.
-5. State continuity, voice-to-role mapping, lip-sync requirement when applicable, audible dialogue, required effects/ambience, and the explicit no-background-music restriction below. Keep price/label/CTA microtext editable rather than relying on generated lettering.
+The first extension moment preserves this actual state before the next event starts. Do not describe an object that was planned but is absent from the output. For a base, use 【起始画面】 / Opening frame and specify its own approved setup.
 
-No alternative camera plans joined by “or,” no vague “as appropriate,” no additional dialogue or weather that is absent from the approved table. Preserve the whole exchange across cuts; attaching a voice does not license arbitrary spoken text.
+### 【整体风格】 / Overall style
 
-## Required sound instruction for every video prompt
+Describe medium, setting, light, color, material, camera behavior, comic tone and visual continuity in concrete terms. Repeat native 720p and the approved ratio. State the approved sound mode: exact scripted dialogue/VO plus effects, or effects-only when specified. No background music.
 
-Include this block in both base and continuation prompts, adapting only the approved role/line mapping:
+### 【时间线与画面】 / Timeline and picture
 
-> Audio on. Render the exact scripted character dialogue and approved narration audibly using the bound approved voices; synchronize visible speech with lip movements. Preserve listening pauses and required scene sound effects/ambience. No background music, no BGM, no instrumental score, no musical stings, no soundtrack bed, and no singing unless explicitly scripted. Do not replace speech with silence or add unscripted words. Output 16:9, 720p (1280×720).
+Write consecutive local intervals, each as a complete staged paragraph. Each paragraph integrates:
+- visible initial state and specific subject/product action;
+- shot size, camera movement/direction and composition;
+- cause, response, joke/reveal and readable consequence;
+- exact speaker-labeled dialogue or explicit no speech, applicable audible effects/ambience;
+- exact text and timing only when approved for generation;
+- end state and the handoff to the next interval.
 
-For a unit without scripted speech, say “No dialogue or narration in this unit; only the approved effects/ambience, no music.” Never invent speech simply because audio is enabled. Explicit user format changes override the format sentence. Actual supported audio/format controls must match the prompt. Inspect playback: a written restriction is not proof of audible dialogue or absence of music.
+Avoid a list of abstract adjectives or separate disconnected slogans. Resolve alternative actions/cameras into one executable choice before submission. Preserve the approved product and performance boundaries.
 
-For a continuation, precede the regular scene prompt with:
+The last interval deliberately lands on a usable boundary: a completed pose/result or a specified occlusion/transformation carrier for the next segment. Final segments instead land on the approved ending/CTA hold.
 
-> 续写这个@视频。接续已绑定的上一段视频结尾，仅生成已确认镜头生产总表中本段对应的后续内容。保持人物、商品、空间、动作和声线连续，不重复上一段内容。按本段局部时间戳执行。
+### 【统一要求】 / Unified requirements
 
-Append resolved scene/unit IDs, table rows, added duration, local intervals and exact dialogue; this template is not a replacement for those details. Bind the previous actual video to the native input slot before dispatch. Never use this continuation instruction for a new scene.
+Specify identity/product consistency, exact text spelling, sound exclusions, required action clarity, allowed transformations and ending requirements. Keep the scope of a prohibition precise: preserve approved brand marks rather than copying the reference room's project-specific “no real logo” rule. Mission-critical labels, prices and CTA microtext remain editable overlays unless explicitly approved otherwise.
 
-## Scene dependencies and canvas layout
+For speech units include: “Audio on. Render the exact approved dialogue/narration with bound voices; preserve lip sync, pauses, effects and ambience. No background music, BGM, score, musical stings or soundtrack bed. No added words or singing unless scripted.”
+For effects-only units include: “No dialogue or narration; only the approved effects and ambience, no music.” Do not mix these contradictory sound modes.
 
-Each scene gets its own heading/table with input references, full prompt, generated-video slot/status, and notes. Notes preserve source-row coverage, merge decisions, unresolved dependencies, and model route. Save/read back each written scene and check the full chain afterward.
+## Fill-in template
 
-- First unit: use this scene's character/product/prop/scene image references and required voice inputs; no preceding-scene video.
-- Same-scene continuation: bind the actual previous ready video first through the source-video port, then relevant current image/audio references. Use local timing for the added span and record global offsets.
-- New scene: clear previous video continuation; use its own references and timing.
+This is an authoring template, not a native payload; replace all placeholders before saving:
 
-Before generation, a future video may be shown as an unresolved dependency in the table. The agent must replace it with the actual returned handle when ready; do not instruct the user to paste that handle manually. All textual reference labels must have matching real attachments before dispatch. Check `r2v-audio.md` after assembling the final audio list.
+```text
+【任务】
+[Base generation / 续写这个@视频 with real attachment].
+Segment [ID], approved rows [IDs], add [N] seconds.
+Seedance 2.5; 720p; [approved ratio, default 16:9].
+Reference roles: [actual bindings and their roles].
+On-screen language and permitted text: [exact approved scope].
+
+【接续起点】 (base: 【起始画面】)
+[Actual preceding end state or independent opening setup.]
+[Observed camera/light/product/action/sound; no invented missing objects.]
+
+【整体风格】
+[Concrete approved visual treatment and sound mode.]
+
+【时间线与画面】
+0–[a]s: [Opening continuity, action, camera, words/effects, resulting state.]
+[a]–[b]s: [Development and reaction, with readable reveal.]
+[b]–[N]s: [Payoff and exact outgoing boundary or ending hold.]
+
+【统一要求】
+[Identity/product/text constraints, no BGM, voice/lip-sync requirements,
+explicit boundary and no repetition of the predecessor.]
+```
+
+## Save → inspect → execute
+
+Save the complete prompt and create/update the real native node. Read it back: exact Seedance 2.5, native 720p, approved ratio/inheritance, base/extension mode, supported duration, actual predecessor and current image/audio references, correct audio mode. Validate input readiness and audio budgets before run. Only then submit and record the accepted task ID.
+
+After a real output, inspect picture/audio and create the boundary note for its successor. A changed ending invalidates dependent openings and attachments; recompile those only. Keep current scene tables and chain index on the canvas with full prompts, real output slots and lifecycle status. Do not replace missing bindings with typed @mentions or ask the user to manually transfer generated asset IDs.
