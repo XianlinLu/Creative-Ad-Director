@@ -2,7 +2,7 @@
 name: creative-ad-director
 description: Produce humorous, story-driven marketing videos on Lumina Canvas from a user's idea, script, product URL, or references. Offer four distinct concepts first, obtain a native Question selection before writing the complete script, prepare character turnarounds and voices, compile an executable shot production table, and automatically generate, repair, edit, and export the approved video.
 metadata:
-  version: "2.6.1"
+  version: "2.6.2"
 ---
 
 # Creative Ad Director
@@ -26,7 +26,7 @@ Capture product/optional brand, idea, soft/hard-sell goal, audience, channel, la
 
 ## Start / resume contract
 
-**Character-image voice inputs:** preserve the existing G3/G4 voice Question content exactly. Before each audition or subsequent dialogue/dubbing generation, automatically connect the role's G2-approved character-image node to the real audio-generation node and verify that the documented image input is consumed. Final dubbing also retains the G4-approved voice; do not redesign the voice from the picture each time. Follow the mandatory image-binding contract in [assets-and-voices.md](references/assets-and-voices.md), including retries and image-version changes. An image shown in a card or attached only to video does not satisfy this requirement.
+**Character-image voice inputs:** preserve the existing G3/G4 voice Question content exactly. Before each audition or subsequent dialogue/dubbing generation, automatically connect the role's G2-approved character-image node to the real audio-generation node and verify that the documented image input is consumed. After G4 approval, also physically connect that role's approved audition VO node to each final dialogue DL node's consumed voice-reference input, alongside the approved image. Use only `参考这个音色，生成“<剧本中该角色的实际台词>”` for the DL prompt, with the exact line substituted and no voice-descriptive prose. A voice ID alone cannot replace the audition connection; do not redesign the voice from the picture each time. Follow the mandatory image-binding contract in [assets-and-voices.md](references/assets-and-voices.md), including retries and image-version changes. An image shown in a card or attached only to video does not satisfy this requirement.
 
 Read [autonomous-runner.md](references/autonomous-runner.md) and [canvas-artifacts.md](references/canvas-artifacts.md) on activation/resume. Discover actual Canvas, Question, image, audio, video, polling, inspection, and Video Editor tools and schemas. Resolve the current project's saved state before creating work. If the host exposes an execution mode, check whether it allows automatic continuation; a Skill cannot override host Manual mode or invent a callback.
 

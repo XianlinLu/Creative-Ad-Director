@@ -2,15 +2,23 @@
 
 [简体中文](README.zh-CN.md)
 
-Version **2.6.1** adopts the inspected Lumina room’s segment-by-segment video workflow and five-section prompts. Every video generation, extension and repair uses **Seedance 2.5 at native 720p**, with **16:9 default ratio**. It preserves reference pacing, native reviews, approved dialogue/effects and no background music.
+Version **2.6.2** adopts the inspected Lumina room’s segment-by-segment video workflow and five-section prompts. Every video generation, extension and repair uses **Seedance 2.5 at native 720p**, with **16:9 default ratio**. It preserves reference pacing, native reviews, approved dialogue/effects and no background music.
 
 Generate the first narrative segment, inspect its actual final approximately 1.5 seconds, then write and extend the next segment from that observed boundary. Read back node inputs and settings before execution. An approved continuous visual bridge can connect different scenes; unrelated resets start independent bases. Segment lengths follow action and handoff needs, not a mandatory 30-second scene rule.
 
 ## Character-image voice generation
 
-Version 2.6.1 requires the G2-approved character-image node to be physically connected to, and consumed by, that role's audition and subsequent dubbing generation nodes. Read back the image handle/revision, connection and execution input before every run, including repairs. Final dialogue also uses the G4-approved voice so the image does not trigger a new voice on each line.
+Version 2.6.2 requires the G2-approved character-image node to be physically connected to, and consumed by, that role's audition and subsequent dubbing generation nodes. Read back the image handle/revision, connection and execution input before every run, including repairs. Final dialogue also uses the G4-approved voice so the image does not trigger a new voice on each line.
 
 Existing G3/G4 voice Question content remains unchanged. An image in a card, a text description, or an image connected only to video is insufficient. Image-less narrators keep their existing exception. If the native audio operation cannot consume an image, hold the affected job and report that capability gap. These are workflow requirements; actual Lumina image-conditioned audio has not been run in this update.
+
+## Approved audition to final dialogue
+
+After G4 approval, physically connect the approved audition VO node to each corresponding final dialogue DL node and consume its audio through the real voice-reference input. Retain the approved CH → DL image connection too. A voice ID or written mention alone cannot replace the audition edge.
+
+Use only `参考这个音色，生成“<exact screenplay dialogue for this role>”` as the DL prompt, substituting the verbatim line. Add no timbre, age, gender, pace, emotion or other explanatory voice prose. Store role/line IDs and provenance outside the prompt. Verify the approved audition revision, both actual input bindings and exact text before every run or retry.
+
+Audition prompts, G3/G4 Question content and five-section video prompts remain unchanged. Downstream video inputs still use validated VR excerpts and/or DL assets, not all full auditions. This update was statically validated, not tested with actual Lumina generation.
 
 ## Generation prompt structure
 
@@ -53,7 +61,7 @@ Full execution requires actual Canvas/Question tools, image/audio/video generati
 
 ## Install
 
-Download [creative-ad-director-v2.6.1.zip](dist/creative-ad-director-v2.6.1.zip) and replace the previous imported Skill. Import `SKILL.md`, `agents/`, and `references/`. The ZIP contains only supported `.md` and `.yaml` files; all Python scripts and tests stay in the repository. Do not upload the repository source folder as the Skill package. The builder validates supported extensions (`.md`, `.txt`, `.json`, `.yaml`, `.yml`), lowercase extensions, and ASCII names of at most 64 characters before writing the ZIP.
+Download [creative-ad-director-v2.6.2.zip](dist/creative-ad-director-v2.6.2.zip) and replace the previous imported Skill. Import `SKILL.md`, `agents/`, and `references/`. The ZIP contains only supported `.md` and `.yaml` files; all Python scripts and tests stay in the repository. Do not upload the repository source folder as the Skill package. The builder validates supported extensions (`.md`, `.txt`, `.json`, `.yaml`, `.yml`), lowercase extensions, and ASCII names of at most 64 characters before writing the ZIP.
 
 ## Instructions for use (under 1,000 characters)
 
@@ -74,7 +82,7 @@ python3 /path/to/skill-creator/scripts/quick_validate.py skills/creative-ad-dire
 python3 skills/creative-ad-director/scripts/preflight.py
 python3 -m unittest discover -s tests -v
 python3 skills/creative-ad-director/scripts/build_skill.py \
-  --output dist/creative-ad-director-v2.6.1.zip
+  --output dist/creative-ad-director-v2.6.2.zip
 ```
 
 The regression tests cover both reported duration failures, inclusive limits, combined voice/dialogue inputs, duplicate attachments, missing speakers, invalid/unverified durations, and source approval. Static validation is not an end-to-end Lumina run; native cards, actual conditioning, paid video jobs, resume behavior and exports still require live verification.
